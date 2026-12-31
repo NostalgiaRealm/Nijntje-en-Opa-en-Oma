@@ -47,7 +47,10 @@ The program moves things only in the slide of a new picture: a Windows timer of 
 | Website update with a returning player, an open tab and a new visitor (simulated older version) | passed, Chromium |
 | Fast arrow keys and space in reading and the three games, option "Spatiebalk en pijltjestoetsen" (a fault in Nijntje en de School) | whole pictures every time, Chromium |
 | The Linux folder and AppImage: played, closed and started again (hidden display; the AppImage unpacked itself, FUSE was not used) | passed |
+| Windows installer and zip under Wine 11.23, each in a new prefix: two cold starts photographed (first screen visible within 6 seconds, nothing clicked), played, closed and started again | passed |
 | 101 windows and pictures beside the running original ([screens.json](screens.json)) | no problems; 25 differ in the shape of the letters only |
+| Processor time, a phone's screen, pictures sliding in one after another (measured while the computer was busy with other work) | 1.5 ms per picture on the busiest thread; memory level at 67 MB |
+| Public website and Ready to Play card, signed out | open until the website is live |
 | Fixed tables ([table-limits.md](table-limits.md)) | all files fit |
 
 Not tested: a real printer, a real controller, a real iPhone, iPad or Android device, native Windows, and macOS (the two apps were built and signed ad hoc on Linux and their signatures read back, never started). Not every page and word was listened to.
