@@ -45,6 +45,8 @@ The program moves things only in the slide of a new picture: a Windows timer of 
 | Touch cursor, simulated controller from start to restart, F9, skip and mute, printing up to the print window. Chromium, Firefox, WebKit | passed |
 | Refused downloads (429 with and without Retry-After, 503) and answers cut in half. Chromium, Firefox, WebKit | passed; 4 requests to the start screen |
 | Website update with a returning player, an open tab and a new visitor (simulated older version) | passed, Chromium |
+| Fast arrow keys and space in reading and the three games, option "Spatiebalk en pijltjestoetsen" (a fault in Nijntje en de School) | whole pictures every time, Chromium |
+| The Linux folder and AppImage: played, closed and started again (hidden display; the AppImage unpacked itself, FUSE was not used) | passed |
 | 101 windows and pictures beside the running original ([screens.json](screens.json)) | no problems; 25 differ in the shape of the letters only |
 | Fixed tables ([table-limits.md](table-limits.md)) | all files fit |
 

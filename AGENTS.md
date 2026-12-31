@@ -31,6 +31,7 @@ Everything outside this game's own part comes from Nijntje en de Dieren 1.0.0, u
 | Tables and screens | `npm run check`; pictures side by side: `node tools/screens.mjs check docs/screens.json --out work/screens` |
 | Play-through, 3 browsers | `Q node tools/kit/check-browsers.mjs`, also with `--phone` |
 | A colour game picture by picture to its end | `Q node tools/check-whole.mjs weghalen\|gelijk\|gebruiken` (`--from`, `--to`, `--browser`) |
+| Fast arrow keys (look at the pictures) | `Q node tools/check-keys.mjs TfrmLees`, or another window |
 | Installed Chrome and Firefox | `Q node tools/kit/check-installed.mjs chrome\|firefox` |
 | Controller, overlays, touch | `Q node tools/check-controls.mjs pad\|overlay\|touch --browser chromium\|firefox\|webkit` |
 | Refused downloads, update, speed | `Q node tools/kit/check-limit.mjs`, `check-upgrade.mjs --old A --new B`, `check-speed.mjs` |
