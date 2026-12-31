@@ -37,4 +37,26 @@ The program moves things only in the slide of a new picture: a Windows timer of 
 
 ## Tests of 1.0.0
 
-Filled in after the test round on the release build.
+| Test | Result |
+|---|---|
+| The elephant game from the menu through its 15th and last picture, back in the menu; the same colours through 30 pictures and the colour asked for through 12. Chromium | passed |
+| Played: pictures of all three games, reading aloud, options changed, closed and started again. Chromium, Firefox, WebKit, each also at phone size | passed |
+| The same in installed Chrome and Firefox, and in Chrome on Android 15 (emulator, real taps, turned) | passed |
+| Touch cursor, simulated controller from start to restart, F9, skip and mute, printing up to the print window. Chromium, Firefox, WebKit | passed |
+| Refused downloads (429 with and without Retry-After, 503) and answers cut in half. Chromium, Firefox, WebKit | passed; 4 requests to the start screen |
+| Website update with a returning player, an open tab and a new visitor (simulated older version) | passed, Chromium |
+| 101 windows and pictures beside the running original ([screens.json](screens.json)) | no problems; 25 differ in the shape of the letters only |
+| Fixed tables ([table-limits.md](table-limits.md)) | all files fit |
+
+Not tested: a real printer, a real controller, a real iPhone, iPad or Android device, native Windows, and macOS (the two apps were built and signed ad hoc on Linux and their signatures read back, never started). Not every page and word was listened to.
+
+## Found and fixed
+
+| Symptom | Cause | Check |
+|---|---|---|
+| No settings file for a new player | the installer of the CD writes `NIJNTJE.INI`, the disc has none; the port writes the same values | `freshDrive()` in `source/game.js`, used by every check |
+| A warning in the console for a touch that can no longer be cancelled (found in Nijntje in de Zomer en de Winter) | the page tried to cancel every touch | `check-controls.mjs touch` |
+
+No defects are open.
+
+The game has no controller vibration: Windows 3.1 has none and there is no console version. The original never asks for a name, keeps no progress and gives no prizes.

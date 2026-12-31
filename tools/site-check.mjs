@@ -73,7 +73,7 @@ const errorOk = (r, what) => {
   ok(plain && plain.length > 0, `${what}: the body matches Content-Encoding ${r.h['content-encoding'] || 'none'}`);
 };
 const strict = !process.argv.includes('--plain-host');   // --plain-host: a simple server without the rules for error answers
-const code = rel.split('/game/')[0], samples = [`${code}/src/web/main.js`, `${code}/game/nijntje5.wasm`, `${code}/game/files.json`, `${code}/game/start.pack`, 'disc/NIJNTJE/NIJNTJE5/SOUND/TITEL.WAV', 'disc/NIJNTJE/NIJNTJE5/SOUND/LEES/P1.WAV'];
+const code = rel.split('/game/')[0], samples = [`${code}/src/web/main.js`, `${code}/game/nijntje5.wasm`, `${code}/game/files.json`, `${code}/game/start.pack`, 'disc/NIJNTJE/NIJNTJE5/SOUND/KG010101.WAV', 'disc/NIJNTJE/NIJNTJE5/LEES/SOUND/PL101R.WAV'];
 for (const enc of ['identity', 'gzip']) {
   for (const f of samples) {
     const file = fs.readFileSync(path.join(local, f)), all = await raw(f, { 'Accept-Encoding': enc });
