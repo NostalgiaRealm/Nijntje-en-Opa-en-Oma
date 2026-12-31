@@ -1,0 +1,11 @@
+{
+ "analysis": "original-game-decompiled/analysis",
+ "programs": {
+  "nijntje5": {
+   "files": [
+    "original-game-decompiled/original/disc/NIJNTJE/NIJNTJE5/NIJNTJE5.EXE"
+   ],
+   "fixes": []
+  }
+ }
+}
