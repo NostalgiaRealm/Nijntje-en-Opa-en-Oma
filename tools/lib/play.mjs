@@ -2,6 +2,7 @@
 // game's own 640x480 pixels. With a finger the cursor is slid there and tapped (the port's default).
 import fs from 'node:fs';
 import { touchpad } from './touch.mjs';
+import { decode } from '../screens.mjs';
 export const ACTIVITY = { TfrmLees: [245, 227], TfrmKleurGelijk: [390, 227], TfrmKleurWeghalen: [245, 372], TfrmKleurGebruiken: [390, 372] };
 export const BACK = { TfrmLees: [577, 433], TfrmKleurGelijk: [601, 433], TfrmKleurWeghalen: [585, 393], TfrmKleurGebruiken: [585, 393] };
 export const NEXT = { TfrmKleurGelijk: [473, 433], TfrmKleurWeghalen: [585, 201], TfrmKleurGebruiken: [585, 201] };
@@ -59,4 +60,9 @@ export async function solve(p, game, n) {
     }
   }
   await still(p, 1500);
+}
+/** The colour the player sees at a place: from a photograph of the window, not from the game's own picture. WebKit showed the canvas one drawing late. */
+export async function seen(p, x, y) {
+  const [cx, cy] = await at(p, x, y), { rgb } = decode(await p.page.screenshot({ clip: { x: Math.round(cx), y: Math.round(cy), width: 1, height: 1 }, scale: 'css' }));
+  return '#' + [0, 1, 2].map((k) => rgb[k].toString(16).padStart(2, '0')).join('');
 }

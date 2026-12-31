@@ -1,6 +1,6 @@
 # Differences and tests
 
-State of 1.0.0, 31 December 2026. Reference: `NIJNTJE5.EXE` (9 October 1997) in Windows 3.1 in DOSBox Staging. Full parity is not claimed.
+State of 1.0.1, 31 December 2026. Reference: `NIJNTJE5.EXE` (9 October 1997) in Windows 3.1 in DOSBox Staging. Full parity is not claimed.
 
 ## Compared with the original
 
@@ -35,7 +35,9 @@ Added: touch cursor, controller, pause, volume, fullscreen, F9, the skip button,
 
 The program moves things only in the slide of a new picture: a Windows timer of 55 ms, 8 to 20 steps. The port keeps those steps and plays them at an even 50 to 67 ms. There is no movement or physics per picture, no camera and no interpolation, so a faster display changes nothing and there is no frame limit to remove. The page itself draws at the speed of the display.
 
-## Tests of 1.0.0
+## Tests of 1.0.1
+
+1.0.1 has the same translated program as 1.0.0 (byte for byte); one function of the page changed. Repeated for 1.0.1: the play-through in the three browsers and at phone size, the overlay check in WebKit, the update from 1.0.0 and the desktop packages. The other rows are from 1.0.0.
 
 | Test | Result |
 |---|---|
@@ -44,7 +46,7 @@ The program moves things only in the slide of a new picture: a Windows timer of 
 | The same in installed Chrome and Firefox, and in Chrome on Android 15 (emulator, real taps, turned) | passed |
 | Touch cursor, simulated controller from start to restart, F9, skip and mute, printing up to the print window. Chromium, Firefox, WebKit | passed |
 | Refused downloads (429 with and without Retry-After, 503) and answers cut in half. Chromium, Firefox, WebKit | passed; 4 requests to the start screen |
-| Website update with a returning player, an open tab and a new visitor (simulated older version) | passed, Chromium |
+| Website update with a returning player, an open tab and a new visitor (from the released 1.0.0; for 1.0.0 from a simulated older version) | passed, Chromium |
 | Fast arrow keys and space in reading and the three games, option "Spatiebalk en pijltjestoetsen" (a fault in Nijntje en de School) | whole pictures every time, Chromium |
 | The Linux folder and AppImage: played, closed and started again (hidden display; the AppImage unpacked itself, FUSE was not used) | passed |
 | Windows installer and zip under Wine 11.23, each in a new prefix: two cold starts photographed (first screen visible within 6 seconds, nothing clicked), played, closed and started again | passed |
@@ -59,6 +61,7 @@ Not tested: a real printer, a real controller, a real iPhone, iPad or Android de
 
 | Symptom | Cause | Check |
 |---|---|---|
+| 1.0.0 in WebKit: the screen showed the picture from before the last change, such as a white brush after dipping it in red | WebKit shows a canvas one drawing late; a still picture was drawn once. 1.0.1 draws it two more times | "the screen shows the red brush too" in `check-browsers.mjs`; fails on 1.0.0 |
 | No settings file for a new player | the installer of the CD writes `NIJNTJE.INI`, the disc has none; the port writes the same values | `freshDrive()` in `source/game.js`, used by every check |
 | A warning in the console for a touch that can no longer be cancelled (found in Nijntje in de Zomer en de Winter) | the page tried to cancel every touch | `check-controls.mjs touch` |
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (31 December 2026)
+
+- WebKit (Safari and all browsers on iPhone and iPad) kept showing the picture from before the last change: a freshly dipped brush stayed white until something else moved. The screen now follows at once.
+- Building from source: `PORT_PYTHON` may hold a path with spaces.
+
 ## 1.0.0 (31 December 2026)
 
 First release: the CD-ROM from 1997 in the browser and as an app for Windows, Linux and macOS.

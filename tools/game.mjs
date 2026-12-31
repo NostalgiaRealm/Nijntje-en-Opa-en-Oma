@@ -1,5 +1,5 @@
 // How the port kit's checks (tools/kit/) play this game: recompiled code in a worker, mouse or finger.
-import { NEXT, at, back, boot, click, colour, ini, open, options, solve, st, still, until } from './lib/play.mjs';
+import { NEXT, at, back, boot, click, colour, ini, open, options, seen, solve, st, still, until } from './lib/play.mjs';
 export default {
   title: 'Nijntje en Opa en Oma', github: 'NostalgiaRealm/Nijntje-en-Opa-en-Oma', gitlab: 'Nostalgia_Realm/Nijntje-en-Opa-en-Oma',
   site: 'dist', path: '/nijntjeenopaenoma/', live: 'https://games.nostalgiarealm.com/nijntjeenopaenoma/', locale: 'nl-NL',
@@ -21,7 +21,9 @@ export default {
     // the elephant takes the colours it asks for away
     await open(p, 'TfrmKleurWeghalen'); await solve(p, 'TfrmKleurWeghalen', 1); check('the elephant: picture 1 done', (await st(p)).screen === 'TfrmKleurWeghalen'); await p.shot('weghalen-2'); await back(p);
     // the colour that is asked for
-    await open(p, 'TfrmKleurGebruiken'); await solve(p, 'TfrmKleurGebruiken', 1); check('the colour asked for: picture 1 done', (await st(p)).screen === 'TfrmKleurGebruiken'); await p.shot('gebruiken-2'); await back(p);
+    await open(p, 'TfrmKleurGebruiken'); await click(p, 125, 55); await p.sleep(400);
+    if (p.kind === 'browser') { const c = await seen(p, 72, 110), w = await colour(p, 72, 110); check('the screen shows the red brush too', c === w && w !== '#ffffff', `${c} ${w}`); }
+    await solve(p, 'TfrmKleurGebruiken', 1); check('the colour asked for: picture 1 done', (await st(p)).screen === 'TfrmKleurGebruiken'); await p.shot('gebruiken-2'); await back(p);
     // reading: speech
     await open(p, 'TfrmLees'); await until(p, () => __game.state().talk > 1200, 20000, 'speech'); await p.sleep(700);
     const a = (await st(p)).audio; check('the page is read aloud', a.playing && a.context === 'running' && !a.failed, JSON.stringify(a)); await p.shot('lees'); await back(p);

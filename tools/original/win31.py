@@ -54,6 +54,7 @@ EXIT
     path = os.path.join(base, 'dosbox.conf'); open(path, 'w').write(conf)
     x = subprocess.Popen(['Xvfb', ':' + display, '-screen', '0', '640x480x24', '-nolisten', 'tcp'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     time.sleep(1)
+    if x.poll() is not None: raise SystemExit(f'display :{display} is taken')
     env = [f'DISPLAY=:{display}', 'WAYLAND_DISPLAY=/nonexistent', 'SDL_VIDEODRIVER=x11', 'SDL_AUDIODRIVER=dummy']
     d = subprocess.Popen(host(['env', *env, 'dosbox', '--noprimaryconf', '--nolocalconf', '-conf', path]), stdout=open(os.path.join(base, 'dosbox.log'), 'w'), stderr=subprocess.STDOUT, start_new_session=True)
     json.dump({'x': x.pid, 'dosbox': d.pid, 'display': display}, open(state, 'w')); print('started on :' + display)
