@@ -12,14 +12,17 @@ export function touchpad(page, send) {
       if (Math.abs(dx) <= near && Math.abs(dy) <= near) return;
       const step = (d) => Math.sign(d) * Math.min(12, Math.max(d ? 0.6 : 0, Math.abs(d) / b.k * 0.6));
       const nx = f.x + step(dx), ny = f.y + step(dy);
-      if (nx < b.x + 4 || ny < b.y + 4 || nx > b.x + b.w - 4 || ny > b.y + b.h - 4) { if (f.held) throw new Error('drag left the screen'); await send('end', f.x, f.y); f = middle(); await send('start', f.x, f.y); await sleep(200); continue; }
+      if (nx < b.x + 4 || ny < b.y + 4 || nx > b.x + b.w - 4 || ny > b.y + b.h - 4) { if (f.held) throw new Error('drag left the screen'); await send('end', f.x, f.y); f = middle(); await slide(dx, dy); continue; }
       f.x = nx; f.y = ny; await send('move', nx, ny); await sleep(16);
     }
     throw new Error(`the cursor does not reach ${x},${y}: ${await at()}`);
   }
+  // A finger that rests 0.4 s presses the button. On a busy computer a second passes between two awaited events, so
+  // the start and a first slide go out together, without waiting for the answer to the start.
+  const slide = (x, y) => { const down = send('start', f.x, f.y), dx = Math.sign(x) * 16 || 0, dy = Math.sign(y) * 16 || 0; f.x += dx; f.y += dy; return Promise.all([down, send('move', f.x, f.y)]); };
   const tp = {
     at,
-    async to(x, y, near = 2) { const [px, py] = await at(); if (Math.abs(x - px) <= near && Math.abs(y - py) <= near) return; b = await box(); f = middle(); await send('start', f.x, f.y); await sleep(200); await follow(x, y, near); await send('end', f.x, f.y); f = null; await sleep(60); },
+    async to(x, y, near = 2) { const [px, py] = await at(); if (Math.abs(x - px) <= near && Math.abs(y - py) <= near) return; b = await box(); f = middle(); await slide(x - px, y - py); await follow(x, y, near); await send('end', f.x, f.y); f = null; await sleep(60); },
     async tap(ms = 70) { b = await box(); const m = middle(); await send('start', m.x, m.y); await sleep(ms); await send('end', m.x, m.y); await sleep(160); },
     async click(x, y) { await tp.to(x, y); await tp.tap(); },
     async drag(x0, y0, x1, y1, rest = 0) {

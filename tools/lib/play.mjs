@@ -18,8 +18,8 @@ export function finger(p) {
   if (p.finger) return p.finger;
   let cdp;
   p.send = async (type, x, y) => {
-    cdp ??= await p.page.context().newCDPSession(p.page).catch(() => false);
-    if (cdp) return cdp.send('Input.dispatchTouchEvent', { type: { start: 'touchStart', move: 'touchMove', end: 'touchEnd' }[type], touchPoints: type === 'end' ? [] : [{ x, y }] });
+    const session = await (cdp ??= p.page.context().newCDPSession(p.page).catch(() => false));
+    if (session) return session.send('Input.dispatchTouchEvent', { type: { start: 'touchStart', move: 'touchMove', end: 'touchEnd' }[type], touchPoints: type === 'end' ? [] : [{ x, y }] });
     return p.page.evaluate(([t, clientX, clientY]) => { document.getElementById('screen').dispatchEvent(new PointerEvent({ start: 'pointerdown', move: 'pointermove', end: 'pointerup' }[t], { pointerId: 7, pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, clientX, clientY, buttons: t === 'end' ? 0 : 1 })); }, [type, x, y]);
   };
   return p.finger = touchpad(p.page, p.send);
