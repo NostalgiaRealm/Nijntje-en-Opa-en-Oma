@@ -1,10 +1,12 @@
 # Differences and tests
 
-State of 1.0.1, 31 December 2026. Reference: `NIJNTJE5.EXE` (9 October 1997) in Windows 3.1 in DOSBox Staging. Full parity is not claimed.
+State of 1.0.1 and the 1.0.2 that is ready for release, 1 January 2027. Reference: `NIJNTJE5.EXE` (9 October 1997) in Windows 3.1 in DOSBox Staging. Full parity is not claimed.
 
 ## Compared with the original
 
 Every window and picture was photographed in the running original and in the port and compared pixel by pixel: 101 pictures ([screens.json](screens.json), `npm run check`). All 76 without small Windows text are the same. The other 25 (reading pages, about, options) differ only in letter shapes and, on reading pages, in which word was underlined at that moment. The settings file of a new player, and the one after switching printing on, are the same.
+
+Correction, 1 January 2027: three of these pictures had been taken with the wrong reading option, in the original and the port alike. `last-1` showed "Rijmwoord weg"; `rhyme-1` and `options-rhyme` showed "Volledig". "Laatste woorden weg" had therefore not been compared for 1.0.0 and 1.0.1. All three were taken again in both and looked at side by side: the same words left out, only the letter shapes differ.
 
 While photographing the asked colour, the original in DOSBox now and then let a click on the picture pass, with the same click working seconds later. The port took every click. The code has no reason for it; probably the emulator, not proven.
 
@@ -34,6 +36,29 @@ Added: touch cursor, controller, pause, volume, fullscreen, F9, the skip button,
 ## Motion and timers
 
 The program moves things only in the slide of a new picture: a Windows timer of 55 ms, 8 to 20 steps. The port keeps those steps and plays them at an even 50 to 67 ms. There is no movement or physics per picture, no camera and no interpolation, so a faster display changes nothing and there is no frame limit to remove. The page itself draws at the speed of the display.
+
+## Tests of 1.0.2 (not released yet)
+
+1.0.2 has the same translated program as 1.0.1; only how the page fetches files changed. The line is simulated on this computer, not a real phone on a mobile network. Time the game stood still for downloads, per part, Chromium:
+
+| Part | 4G, 1.0.1 | 4G, 1.0.2 | 3G, 1.0.1 | 3G, 1.0.2 |
+|---|---|---|---|---|
+| Reading four pages | 1345 ms | 1 ms | 4872 ms | 1 ms |
+| Clicking three words | 302 ms | 0 ms | 807 ms | 0 ms |
+| Leafing quickly | 1666 ms | 2 ms | 3562 ms | 2 ms |
+| The elephant game, first picture | 672 ms | 1 ms | 1949 ms | 1 ms |
+| The colour asked for, two pictures | 590 ms | 1 ms | 1861 ms | 1 ms |
+
+| Test | Result |
+|---|---|
+| Slow line, also in Firefox and WebKit (4G), and with the rhyming word or the last words left out | passed; at most 6 ms per part |
+| Play-through in Chromium, Firefox and WebKit, each also at phone size | passed |
+| Refused downloads (429 with and without Retry-After, 503) and answers cut in half, the three browsers | passed; 4 requests to the start screen (WebKit 3), 27 in all |
+| Website update from 1.0.1 with a returning player, an open tab and a new visitor | passed, Chromium |
+| Touch cursor, simulated controller, F9, skip and mute | passed, Chromium |
+| Play-through in installed Chrome and Firefox | passed |
+
+Not yet tested for 1.0.2: the desktop packages, Android, processor time and memory.
 
 ## Tests of 1.0.1
 

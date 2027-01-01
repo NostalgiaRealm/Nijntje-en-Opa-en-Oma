@@ -6,7 +6,7 @@ Port of its own, made from Nijntje en de Dieren 1.0.0. The six Nijntje programs 
 
 ## Execution path
 
-`public/index.html` → `source/web/main.js` (page: picture, sound, input, settings, printing) → `source/web/worker.js` (game thread) → `source/host/` (Windows 3.1 functions in JavaScript) → `public/game/nijntje5.wasm` (translated program) → `disc/` (files of the CD).
+`public/index.html` → `source/web/main.js` (page: picture, sound, input, settings, printing) → `source/web/worker.js` (game thread) → `source/host/` (Windows 3.1 functions in JavaScript) → `public/game/nijntje5.wasm` (translated program) → files of the CD, which the page fetches ahead into shared memory (`source/web/ahead.js`, order in `GAME.ahead`).
 
 | Path | Content |
 |---|---|
@@ -21,7 +21,7 @@ Port of its own, made from Nijntje en de Dieren 1.0.0. The six Nijntje programs 
 
 ## Reused code
 
-Everything outside this game's own part comes from Nijntje en de Dieren 1.0.0, unchanged unless `docs/reuse.md` says so. There, `tools/recomp/`, `source/host/`, `source/web/channel.js`, `net.js` and `page/` came from Zoeken naar Robot Spot 1.2.3, and the page, `touch-cursor.js`, `electron/` and `deploy/` from Grote Groene Muizen - Kolder Keuken 1.1.0. `tools/win16-specs/` comes from Wine (LGPL, see its SOURCE.md).
+Everything outside this game's own part comes from Nijntje en de Dieren 1.0.0, unchanged unless `docs/reuse.md` says so; `source/web/ahead.js` and the loading around it come from its 1.0.2. There, `tools/recomp/`, `source/host/`, `source/web/channel.js`, `net.js` and `page/` came from Zoeken naar Robot Spot 1.2.3, and the page, `touch-cursor.js`, `electron/` and `deploy/` from Grote Groene Muizen - Kolder Keuken 1.1.0. `tools/win16-specs/` comes from Wine (LGPL, see its SOURCE.md).
 
 ## Commands
 
@@ -34,6 +34,7 @@ Everything outside this game's own part comes from Nijntje en de Dieren 1.0.0, u
 | Fast arrow keys (look at the pictures) | `Q node tools/check-keys.mjs TfrmLees`, or another window |
 | Installed Chrome and Firefox | `Q node tools/kit/check-installed.mjs chrome\|firefox` |
 | Controller, overlays, touch | `Q node tools/check-controls.mjs pad\|overlay\|touch --browser chromium\|firefox\|webkit` |
+| Sound on a slow line | `Q node tools/check-slow.mjs`, 4G and 3G; `--lines 4g --engine firefox\|webkit` |
 | Refused downloads, update, speed | `Q node tools/kit/check-limit.mjs`, `check-upgrade.mjs --old A --new B`, `check-speed.mjs` |
 | Android, Linux app, Wine | `Q node tools/kit/check-android.mjs --serial …`, `check-app.mjs --exe …`, `check-wine.sh SETUP ZIP NEW_FOLDER` |
 | Release | commit, tag, `deploy/package-release.sh`, push, draft on GitHub, `tools/kit/publish.sh VERSION`, `deploy/deploy-site.sh` |

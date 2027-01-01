@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- The game no longer stands still for a download on a slow connection. The coming speech, words and questions are fetched while you play; before, every sound waited for its own download (a page about 0.3 seconds on 4G and 1.2 seconds on 3G, both simulated).
+
 ## 1.0.1 (31 December 2026)
 
 - WebKit (Safari and all browsers on iPhone and iPad) kept showing the picture from before the last change: a freshly dipped brush stayed white until something else moved. The screen now follows at once.

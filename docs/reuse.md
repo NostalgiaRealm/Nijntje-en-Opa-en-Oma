@@ -8,6 +8,8 @@ Made from Nijntje en de Dieren 1.0.0. Start with [its notes](https://github.com/
 | `tools/check-whole.mjs` | a game picture by picture to its last one; `--from` and `--to` split a long run |
 | `source/game.js` `freshDrive()` | writes `NIJNTJE.INI` with the values of the installer script (`INSTALL.INS`), for a disc without that file |
 | `source/web/main.js` | the section with developer tools hides itself when the game has none; no warning for a touch that can no longer be cancelled |
+| `source/game.js` `ahead()`, `setOf()`; `source/web/main.js` | the order in which this game wants its sounds, read from its code. `ahead()` also gets the .INI file, because the option "rijmen" decides which speech a page plays, and runs again when the options change. The loader itself is that of Nijntje en de Dieren 1.0.2 |
+| `tools/check-slow.mjs` | also plays the two colour games that speak |
 | `source/host/gdiapi16.js` | `Rectangle` with a wide pen, taken from Nijntje en het Feest |
 
 Things to know:
