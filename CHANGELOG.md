@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.2
+## 1.0.2 (1 January 2027)
 
 - The game no longer stands still for a download on a slow connection. The coming speech, words and questions are fetched while you play; before, every sound waited for its own download (a page about 0.3 seconds on 4G and 1.2 seconds on 3G, both simulated).
 

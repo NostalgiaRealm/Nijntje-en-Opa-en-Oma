@@ -1,6 +1,6 @@
 # Differences and tests
 
-State of 1.0.1 and the 1.0.2 that is ready for release, 1 January 2027. Reference: `NIJNTJE5.EXE` (9 October 1997) in Windows 3.1 in DOSBox Staging. Full parity is not claimed.
+State of 1.0.2, 1 January 2027. Reference: `NIJNTJE5.EXE` (9 October 1997) in Windows 3.1 in DOSBox Staging. Full parity is not claimed.
 
 ## Compared with the original
 
@@ -37,7 +37,7 @@ Added: touch cursor, controller, pause, volume, fullscreen, F9, the skip button,
 
 The program moves things only in the slide of a new picture: a Windows timer of 55 ms, 8 to 20 steps. The port keeps those steps and plays them at an even 50 to 67 ms. There is no movement or physics per picture, no camera and no interpolation, so a faster display changes nothing and there is no frame limit to remove. The page itself draws at the speed of the display.
 
-## Tests of 1.0.2 (not released yet)
+## Tests of 1.0.2
 
 1.0.2 has the same translated program as 1.0.1; only how the page fetches files changed. The line is simulated on this computer, not a real phone on a mobile network. Time the game stood still for downloads, per part, Chromium:
 
@@ -58,7 +58,7 @@ The program moves things only in the slide of a new picture: a Windows timer of 
 | Touch cursor, simulated controller, F9, skip and mute | passed, Chromium |
 | Play-through in installed Chrome and Firefox | passed |
 
-Not yet tested for 1.0.2: the desktop packages, Android, processor time and memory.
+Not tested again for 1.0.2: the desktop packages (new builds of the same app, not started), Android, processor time and memory. The rows below are from 1.0.1 and 1.0.0.
 
 ## Tests of 1.0.1
 
